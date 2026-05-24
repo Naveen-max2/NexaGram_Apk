@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaGram | The Futuristic Social Nexus</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts & Lucide Icons via Unpkg -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="dark-theme">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Application Global Loading Loader -->
+    <div id="app-loader" class="app-loader">
+        <div class="loader-content">
+            <h1 class="logo-text-animated">NEXAGRAM</h1>
+            <div class="glow-bar"></div>
+        </div>
+    </div>
+
+    <!-- AUTHENTICATION SCREEN -->
+    <div id="auth-screen" class="auth-screen hidden">
+        <div class="glass-card auth-card">
+            <h2 class="auth-logo">NEXAGRAM</h2>
+            <p class="auth-subtitle">Step into the next generation of social connection.</p>
+            
+            <!-- Tab Switchers -->
+            <div class="auth-tabs">
+                <button id="tab-login" class="auth-tab active">Login</button>
+                <button id="tab-signup" class="auth-tab">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="login-email" required placeholder="name@domain.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-neon">Access Nexus</button>
+            </form>
+
+            <!-- Signup Form (Hidden Initially) -->
+            <form id="signup-form" class="auth-form hidden">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="signup-name" required placeholder="Alex Mercer">
+                </div>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="signup-username" required placeholder="alex_mercer">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="signup-email" required placeholder="alex@nexus.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signup-password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-neon">Initialize Profile</button>
+            </form>
+            
+            <div class="auth-divider"><span>OR</span></div>
+            <button id="google-login-btn" class="btn-secondary"><i data-lucide="chrome"></i> Continue with Quantum Auth</button>
+        </div>
+    </div>
+
+    <!-- MAIN APP APPLICATION FRAMEWORK -->
+    <div id="app-screen" class="app-screen hidden">
+        
+        <!-- Sidebar Navigation (Desktop) / Bottom Bar (Mobile) -->
+        <aside class="sidebar-nav">
+            <div class="brand-header">
+                <span class="logo-text">NEXAGRAM</span>
+            </div>
+            <nav class="nav-links">
+                <button class="nav-item active" data-target="feed-view"><i data-lucide="home"></i> <span>Feed</span></button>
+                <button class="nav-item" data-target="explore-view"><i data-lucide="compass"></i> <span>Explore</span></button>
+                <button class="nav-item" data-target="reels-view"><i data-lucide="clapperboard"></i> <span>Reels</span></button>
+                <button class="nav-item" data-target="chat-view"><i data-lucide="message-square"></i> <span>Messages</span></button>
+                <button class="nav-item" data-target="profile-view"><i data-lucide="user"></i> <span>Profile</span></button>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="theme-toggle" class="btn-icon"><i data-lucide="sun"></i></button>
+                <button id="logout-btn" class="btn-icon text-danger"><i data-lucide="log-out"></i></button>
+            </div>
+        </aside>
+
+        <!-- Dynamic Main Content Wrapper -->
+        <main class="main-content">
+            
+            <!-- VIEW: FEED & STORIES -->
+            <section id="feed-view" class="app-view active">
+                <div class="feed-layout">
+                    <div class="feed-primary">
+                        <!-- Stories Bar -->
+                        <div class="stories-container glass-card" id="stories-tray">
+                            <!-- Injected dynamically by feed.js -->
+                        </div>
+
+                        <!-- Main Creator / Post Upload Card -->
+                        <div class="glass-card creator-card">
+                            <div class="creator-header">
+                                <img src="" alt="Avatar" class="user-avatar current-user-avatar">
+                                <input type="text" id="post-input" placeholder="Broadcast something futuristic to the nexus...">
+                            </div>
+                            <div class="creator-actions">
+                                <label class="file-upload-label">
+                                    <i data-lucide="image"></i> Media
+                                    <input type="file" id="post-file-input" accept="image/*,video/*" hidden>
+                                </label>
+                                <span id="file-selected-hook" class="file-hook-text"></span>
+                                <button id="submit-post-btn" class="btn-neon-sm">Publish</button>
+                            </div>
+                        </div>
+
+                        <!-- Posts Stream -->
+                        <div id="posts-stream" class="posts-stream">
+                            <!-- Skeletons/Posts loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Right Sidebar Widgets (Desktop Only) -->
+                    <div class="feed-sidebar">
+                        <div class="glass-card widget-card">
+                            <h3>Trending Matrix</h3>
+                            <ul class="trending-list">
+                               <li><span>#NexaGram2026</span><small>1.2m vectors</small></li>
+                               <li><span>#QuantumComputing</span><small>842k vectors</small></li>
+                               <li><span>#CyberAesthetic</span><small>512k vectors</small></li>
+                               <li><span>#Web3IsDeadLongLiveAI</span><small>311k vectors</small></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: EXPLORE -->
+            <section id="explore-view" class="app-view hidden">
+                <div class="explore-header">
+                    <div class="search-bar-wrapper glass-card">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="explore-search-input" placeholder="Search operational matrices, users, or keywords...">
+                    </div>
+                </div>
+                <div class="explore-grid" id="explore-grid">
+                    <!-- Grid items injected dynamically -->
+                </div>
+            </section>
+
+            <!-- VIEW: REELS / SHORT VIDEO VERTICAL SCROLL -->
+            <section id="reels-view" class="app-view hidden">
+                <div class="reels-wrapper" id="reels-container">
+                    <!-- Video items injected dynamically -->
+                </div>
+            </section>
+
+            <!-- VIEW: CHAT INTERFACE -->
+            <section id="chat-view" class="app-view hidden">
+                <div class="chat-layout glass-card">
+                    <div class="chat-users-list" id="chat-channels">
+                        <!-- Active channels injected dynamically -->
+                    </div>
+                    <div class="chat-window">
+                        <div class="chat-window-header" id="chat-active-header">
+                            <p class="select-prompt">Select a secure node to begin transmission.</p>
+                        </div>
+                        <div class="chat-messages-body" id="chat-messages-stream">
+                            <!-- System streams injected here -->
+                        </div>
+                        <form id="chat-input-form" class="chat-input-wrapper hidden">
+                            <input type="text" id="chat-message-field" placeholder="Enter encrypted transmission..." autocomplete="off">
+                            <button type="submit" class="btn-neon-sm"><i data-lucide="send"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: PROFILE AND SETTINGS -->
+            <section id="profile-view" class="app-view hidden">
+                <div class="profile-container">
+                    <!-- Profile Header -->
+                    <div class="glass-card profile-card-header">
+                        <div class="profile-cover"></div>
+                        <div class="profile-avatar-row">
+                            <img src="" alt="User Avatar" class="profile-hero-avatar current-user-avatar">
+                            <button id="edit-profile-trigger" class="btn-secondary-sm">Modify Matrix Profile</button>
+                        </div>
+                        <div class="profile-info-block">
+                            <h2 id="profile-display-name">--- <i data-lucide="badge-check" class="verified-badge hidden"></i></h2>
+                            <p id="profile-display-username">@---</p>
+                            <p id="profile-display-bio" class="profile-bio">No bio description localized in this terminal node.</p>
+                            
+                            <div class="profile-stats">
+                                <div class="stat-node"><strong id="stat-posts">0</strong> <span>Nodes</span></div>
+                                <div class="stat-node"><strong id="stat-followers">1.4k</strong> <span>Followers</span></div>
+                                <div class="stat-node"><strong id="stat-following">382</strong> <span>Following</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile View Posts Grid -->
+                    <div class="profile-gallery-grid" id="profile-posts-grid">
+                        <!-- Grid of posts uploaded by user -->
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- PROFILE MODAL SYSTEM -->
+    <div id="profile-modal" class="modal-overlay hidden">
+        <div class="glass-card modal-content">
+            <h3>Update Matrix Profile</h3>
+            <form id="edit-profile-form">
+                <div class="form-group">
+                    <label>Display Name</label>
+                    <input type="text" id="edit-display-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Bio Parameters</label>
+                    <textarea id="edit-bio" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Avatar Web URL Link</label>
+                    <input type="url" id="edit-avatar-url" placeholder="https://images.unsplash.com/...">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="close-profile-modal" class="btn-secondary-sm">Abort</button>
+                    <button type="submit" class="btn-neon-sm">Commit Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Complete application initialization layer script -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
